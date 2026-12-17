@@ -1,0 +1,24 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Build WasteLoop",
+      "type": "shell",
+      "command": "g++",
+      "args": ["-std=c++17", "-O2", "-pthread", "main.cpp", "-o", "wasteloop"],
+      "options": { "cwd": "${workspaceFolder}/backend" },
+      "windows": { "args": ["-std=c++17", "-O2", "-D_WIN32_WINNT=0x0A00", "main.cpp", "-o", "wasteloop.exe", "-lws2_32"] },
+      "group": { "kind": "build", "isDefault": true },
+     "problemMatcher": []
+    },
+    {
+      "label": "Run WasteLoop",
+      "type": "shell",
+      "command": "./wasteloop",
+      "windows": { "command": ".\\wasteloop.exe" },
+      "options": { "cwd": "${workspaceFolder}/backend" },
+      "dependsOn": "Build WasteLoop",
+      "problemMatcher": []
+    }
+  ]
+}
