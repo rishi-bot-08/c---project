@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WasteLoop — Waste out. Value in.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Serif:ital,wght@0,500;0,600;1,500&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<nav class="top">
+  <div class="inner">
+    <div class="brand">
+      <svg viewBox="0 0 24 24" fill="none"><path d="M12 2a10 10 0 1 0 7.07 2.93" stroke="#3D6B4A" stroke-width="2" stroke-linecap="round"/><path d="M18 2v5h-5" stroke="#E7A233" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      WasteLoop
+    </div>
+    <div class="tabs" id="tabs">
+      <button data-tab="home" class="active" data-i18n="nav_home">Home</button>
+      <button data-tab="voice" data-i18n="nav_voice">Voice Assistant</button>
+      <button data-tab="pickup" data-i18n="nav_pickup">Request Pickup</button>
+      <button data-tab="network" data-i18n="nav_network">Waste Network</button>
+      <button data-tab="rewards" data-i18n="nav_rewards">Rewards &amp; Community</button>
+      <button data-tab="watch" data-i18n="nav_watch">WasteWatch</button>
+      <button data-tab="dash" data-i18n="nav_dash">Dashboard</button>
+      <button data-tab="business" data-i18n="nav_business">Business Model</button>
+    </div>
+    <div class="nav-right">
+      <div class="lang-select"><span>🌐</span>
+        <select id="langSelect">
+          <option value="en" data-i18n="lang_en">English</option>
+          <option value="ta" data-i18n="lang_ta">தமிழ்</option>
+          <option value="hi" data-i18n="lang_hi">हिन्दी</option>
+        </select>
+      </div>
+      <div class="points-pill"><span class="dot"></span><span id="navPoints">0</span> <span data-i18n="nav_pts">pts</span></div>
+    </div>
+  </div>
+</nav>
+
+<!-- HOME -->
+<section id="home" class="active">
+  <div class="hero">
+    <div class="wrap">
+      <div>
+        <span class="eyebrow" data-i18n="home_eyebrow">AI-powered circular economy · India-first</span>
+        <h1 id="heroHeadline" data-i18n-html="home_headline">Waste out. <em>Value in.</em></h1>
+        <p class="lead" data-i18n="home_lead">Ask for a pickup by voice or tap, and WasteLoop's AI sorts, routes, and rewards it — turning what you throw away into compost, recycled material, or energy, and turning your effort into real rewards.</p>
+        <div class="cta-row">
+          <button class="btn btn-primary" onclick="goTab('pickup')" data-i18n="home_cta_pickup">Request a pickup →</button>
+          <button class="btn btn-ghost" onclick="goTab('voice')" data-i18n="home_cta_voice">Try the voice assistant</button>
+        </div>
+      </div>
+      <div class="loop-wrap">
+        <svg viewBox="0 0 320 320" width="300" height="300">
+          <g class="loop-ring" transform="translate(160,160)"><circle r="118" fill="none" stroke="rgba(245,241,230,0.25)" stroke-width="1.5" stroke-dasharray="2 7"/></g>
+          <circle cx="160" cy="160" r="80" fill="rgba(245,241,230,0.05)" stroke="rgba(245,241,230,0.2)" stroke-width="1"/>
+          <text x="160" y="156" text-anchor="middle" class="loop-center">The</text>
+          <text x="160" y="176" text-anchor="middle" class="loop-center">Loop</text>
+          <g id="loopNodes"></g>
+        </svg>
+      </div>
+    </div>
+  </div>
+
+
+  <div class="wrap">
+    <div class="limit-banner">
+      <span class="limit-icon">⏰</span>
+      <p data-i18n-html="home_limit_banner_html"><b>One pickup request per household, per day</b> — keeps the collector network fair and reliable for everyone.</p>
+    </div>
+  </div>
+
+  <div class="band">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow" data-i18n="home_dir_eyebrow">Everything in one platform</span>
+        <h2 data-i18n="home_dir_title">Ten systems, working as one</h2>
+        <p data-i18n="home_dir_desc">Each card opens the working part of the platform — this is the full feature set, not a mockup.</p>
+      </div>
+      <div class="directory-grid">
+        <button class="dcard" onclick="goTab('pickup')"><span class="ic">♻️</span><h3 data-i18n="home_dir1_t">Pickup requests</h3><p data-i18n="home_dir1_d">Log waste by voice or form</p></button>
+        <button class="dcard" onclick="goTab('voice')"><span class="ic">🎙️</span><h3 data-i18n="home_dir2_t">AI voice assistant</h3><p data-i18n="home_dir2_d">The main accessibility interface</p></button>
+        <button class="dcard" onclick="goTab('network')"><span class="ic">🧠</span><h3 data-i18n="home_dir3_t">AI routing engine</h3><p data-i18n="home_dir3_d">Matches waste to the best destination</p></button>
+        <button class="dcard" onclick="goTab('network')"><span class="ic">🌾</span><h3 data-i18n="home_dir4_t">Organic waste network</h3><p data-i18n="home_dir4_d">Compost and biogas partners</p></button>
+        <button class="dcard" onclick="goTab('network')"><span class="ic">♻️</span><h3 data-i18n="home_dir5_t">Recyclable marketplace</h3><p data-i18n="home_dir5_d">Plastic, paper, metal, e-waste</p></button>
+        <button class="dcard" onclick="goTab('rewards')"><span class="ic">🪙</span><h3 data-i18n="home_dir6_t">EcoPoints</h3><p data-i18n="home_dir6_d">Earned for every verified contribution</p></button>
+        <button class="dcard" onclick="goTab('rewards')"><span class="ic">🎁</span><h3 data-i18n="home_dir7_t">Reward marketplace</h3><p data-i18n="home_dir7_d">Stationery, grocery, electronics</p></button>
+        <button class="dcard" onclick="goTab('rewards')"><span class="ic">📢</span><h3 data-i18n="home_dir8_t">Brand partners</h3><p data-i18n="home_dir8_d">Sponsored rewards and challenges</p></button>
+        <button class="dcard" onclick="goTab('rewards')"><span class="ic">🏆</span><h3 data-i18n="home_dir9_t">Community competitions</h3><p data-i18n="home_dir9_d">Apartments and colleges compete</p></button>
+        <button class="dcard" onclick="goTab('watch')"><span class="ic">🚨</span><h3 data-i18n="home_dir10_t">WasteWatch</h3><p data-i18n="home_dir10_d">Anonymous unsafe-waste reporting</p></button>
+      </div>
+    </div>
+  </div>
+
+  <div class="band band-dim">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow" data-i18n="home_who_eyebrow">Who it's built for</span>
+        <h2 data-i18n="home_who_title">Built for every user, not just the tech-comfortable ones</h2>
+      </div>
+      <div class="cards2">
+        <div class="card"><span class="tag tag-organic" data-i18n="home_lang_tag">🇮🇳 Language</span><h3 data-i18n="home_lang_title">India-first, not English-only</h3><p data-i18n="home_lang_desc">The interface and voice assistant work in English and Indian languages, so people who aren't comfortable typing in English are never left out.</p></div>
+        <div class="card"><span class="tag tag-recycle" data-i18n="home_acc_tag">♿ Accessibility</span><h3 data-i18n="home_acc_title">Speak instead of tap, scroll, and type</h3><p data-i18n="home_acc_desc">The voice assistant replaces small buttons and complex navigation for anyone who finds typing, reading, or standard app interfaces difficult.</p></div>
+      </div>
+    </div>
+  </div>
+
+  <footer><div class="wrap"><span data-i18n="home_footer_left">WasteLoop — a software-only circular-economy platform.</span><span class="mono" data-i18n="home_footer_right">Demo build · hackathon prototype</span></div></footer>
+</section>
+
+<!-- VOICE ASSISTANT -->
+<section id="voice">
+  <div class="page-head"><div class="wrap">
+    <span class="eyebrow mono" data-i18n="voice_eyebrow">AI Voice Assistant</span>
+    <h2 data-i18n="voice_title">Not a chatbot — the main way people use WasteLoop</h2>
+    <p data-i18n="voice_desc">Request pickups, check EcoPoints, check rewards, track a collection, ask waste questions, report unsafe waste, or set reminders — all by talking, in your preferred language.</p>
+  </div></div>
+  <div class="wrap voice-grid">
+    <div>
+      <h3 style="font-size:0.95rem; margin-bottom:14px;" data-i18n="voice_caps_title">What you can ask it to do</h3>
+      <ul class="cap-list">
+        <li><span class="ic">♻️</span><span data-i18n="voice_cap1">Request pickup — describe your waste and it's scheduled.</span></li>
+        <li><span class="ic">🪙</span><span data-i18n="voice_cap2">Check EcoPoints — hear your current balance.</span></li>
+        <li><span class="ic">🎁</span><span data-i18n="voice_cap3">Check rewards — hear what you can redeem right now.</span></li>
+        <li><span class="ic">🚚</span><span data-i18n="voice_cap4">Track collection — get the status of a pending pickup.</span></li>
+        <li><span class="ic">❓</span><span data-i18n="voice_cap5">Ask waste questions — "where does plastic go?" and similar.</span></li>
+        <li><span class="ic">🚨</span><span data-i18n="voice_cap6">Report unsafe waste — start an anonymous WasteWatch report.</span></li>
+        <li><span class="ic">⏰</span><span data-i18n="voice_cap7">Set a reminder — get nudged before your next pickup.</span></li>
+      </ul>
+      <p style="margin-top:16px;" class="hint" data-i18n="voice_try_hint">Try the example below, straight from the original brief — then type your own.</p>
+      <div class="chip-row" style="margin-top:10px;">
+        <button class="chip" data-i18n="voice_try_tamil" onclick="sendChat('என்னிடம் 3 கிலோ பேப்பர் இருக்கு. Pickup வேண்டும்.')">🇮🇳 Try the Tamil example</button>
+      </div>
+    </div>
+    <div>
+      <div class="chat-panel">
+        <div class="chat-log" id="chatLog"></div>
+        <div class="chip-row" style="padding:0 14px 12px;">
+          <button class="chip" data-i18n="voice_chip_points" onclick="sendChat('Check my EcoPoints')">Check EcoPoints</button>
+          <button class="chip" data-i18n="voice_chip_rewards" onclick="sendChat('Check rewards')">Check rewards</button>
+          <button class="chip" data-i18n="voice_chip_track" onclick="sendChat('Track my collection')">Track collection</button>
+          <button class="chip" data-i18n="voice_chip_report" onclick="sendChat('Report unsafe waste')">Report unsafe waste</button>
+          <button class="chip" data-i18n="voice_chip_reminder" onclick="sendChat('Set a reminder')">Set reminder</button>
+        </div>
+        <div class="chat-input-row">
+          <button class="mic-btn" id="voiceMicBtn" onclick="voiceMicToChat()">🎙️</button>
+          <input type="text" id="chatInput" data-i18n-placeholder="voice_input_placeholder" placeholder="Type or speak what you need…" onkeydown="if(event.key==='Enter')sendChatFromInput()">
+          <button class="btn btn-dark btn-sm" data-i18n="voice_send" onclick="sendChatFromInput()">Send</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PICKUP -->
+<section id="pickup">
+  <div class="page-head"><div class="wrap">
+    <span class="eyebrow mono" data-i18n="pickup_eyebrow">Request Pickup</span>
+    <h2 data-i18n="pickup_title">Tell WasteLoop what you have</h2>
+    <p data-i18n="pickup_desc">Describe it in your own words, or use the mic. Classification happens on the backend, the same way a production model would sit behind this call.</p>
+  </div></div>
+  <div class="wrap flow-grid">
+    <div>
+      <div class="field-group">
+        <label for="wasteDesc" data-i18n="pickup_desc_label">Describe your waste</label>
+        <textarea id="wasteDesc" data-i18n-placeholder="pickup_desc_placeholder" placeholder="e.g. 3 kg of paper, some plastic bottles, and an old mixer grinder"></textarea>
+        <p class="hint" data-i18n="pickup_multi_hint" style="margin-top:6px;">You can list more than one type of waste — separate them with commas or "and".</p>
+        <div class="mic-row"><button class="mic-btn" id="micBtn" data-i18n="pickup_mic" onclick="simulateVoice()">🎙️ Speak instead</button><span class="hint" id="micHint" data-i18n="pickup_mic_hint">Try it in Tamil, Hindi, or English</span></div>
+      </div>
+      <div class="field-group"><label for="qty" data-i18n="pickup_qty_label">Approximate quantity</label>
+        <select id="qty">
+          <option value="lt1" data-i18n="pickup_qty1">Less than 1 kg</option>
+          <option value="1-5" selected data-i18n="pickup_qty2">1–5 kg</option>
+          <option value="5-15" data-i18n="pickup_qty3">5–15 kg</option>
+          <option value="15plus" data-i18n="pickup_qty4">15+ kg</option>
+        </select>
+      </div>
+      <div class="field-group"><label for="loc" data-i18n="pickup_loc_label">Location type</label>
+        <select id="loc">
+          <option data-i18n="pickup_loc1">Home — Apartment</option>
+          <option data-i18n="pickup_loc2">Restaurant / Hotel</option>
+          <option data-i18n="pickup_loc3">College / Institution</option>
+          <option data-i18n="pickup_loc4">Office</option>
+        </select>
+      </div>
+      <div class="field-group">
+        <label for="address" data-i18n="pickup_address_label">Your address</label>
+        <textarea id="address" data-i18n-placeholder="pickup_address_placeholder" placeholder="e.g. 12, Anna Nagar 2nd Street, Chennai 600040" style="min-height:56px;"></textarea>
+      </div>
+      <p class="hint" data-i18n="pickup_daily_hint" style="margin:0 0 10px;">Limit: one pickup request per household, per day.</p>
+      <button class="btn btn-dark" style="width:100%; justify-content:center;" data-i18n="pickup_submit" onclick="submitPickup()">Request pickup</button>
+    </div>
+    <div class="result-panel idle" id="resultPanel" data-i18n="pickup_idle">Your AI classification result will appear here once you submit a request.</div>
+  </div>
+  <div class="wrap" style="padding-bottom:56px;">
+    <div class="section-head">
+      <span class="eyebrow" data-i18n="pickup_rates_eyebrow">EcoPoints rates</span>
+      <h2 data-i18n="pickup_rates_title">How many points you earn, by waste type</h2>
+      <p data-i18n="pickup_rates_desc">Rates are per kg, credited once the collector confirms the pickup.</p>
+    </div>
+    <div class="market-grid" id="rateGrid" style="grid-template-columns:repeat(4,1fr);"></div>
+  </div>
+</section>
+
+<!-- WASTE NETWORK -->
+<section id="network">
+  <div class="page-head"><div class="wrap">
+    <span class="eyebrow mono" data-i18n="network_eyebrow">The Waste Network</span>
+    <h2 data-i18n="network_title">Not waste → landfill. Waste → highest-value destination.</h2>
+    <p data-i18n="network_desc">WasteLoop doesn't own trucks, farms, or recycling plants. It's the digital connection between waste generators and verified processing partners.</p>
+  </div></div>
+  <div class="band" style="padding-top:40px;"><div class="wrap">
+    <div class="section-head"><span class="eyebrow" data-i18n="network_routing_eyebrow">AI routing engine</span><h2 data-i18n="network_routing_title">What it weighs before matching a partner</h2></div>
+    <div class="factor-grid">
+      <div class="factor"><span class="n">01</span> <span data-i18n="network_f1">Waste category</span></div>
+      <div class="factor"><span class="n">02</span> <span data-i18n="network_f2">Quantity</span></div>
+      <div class="factor"><span class="n">03</span> <span data-i18n="network_f3">Location</span></div>
+      <div class="factor"><span class="n">04</span> <span data-i18n="network_f4">Processor capacity</span></div>
+      <div class="factor"><span class="n">05</span> <span data-i18n="network_f5">Demand</span></div>
+      <div class="factor"><span class="n">06</span> <span data-i18n="network_f6">Transport distance</span></div>
+      <div class="factor"><span class="n">07</span> <span data-i18n="network_f7">Processing options</span></div>
+    </div>
+  </div></div>
+  <div class="band band-dim"><div class="wrap">
+    <div class="section-head"><span class="eyebrow" data-i18n="network_organic_eyebrow">Organic waste network</span><h2 data-i18n="network_organic_title">Two paths for food, garden, and kitchen waste</h2></div>
+    <div class="flow"><div class="flow-box" data-i18n="network_o1a">Organic waste</div><span class="flow-arrow">→</span><div class="flow-box" data-i18n="network_o1b">Composting facility</div><span class="flow-arrow">→</span><div class="flow-box hl" data-i18n="network_o1c">Compost</div><span class="flow-arrow">→</span><div class="flow-box" data-i18n="network_o1d">Farmers</div></div>
+    <div class="flow"><div class="flow-box" data-i18n="network_o2a">Suitable organic waste</div><span class="flow-arrow">→</span><div class="flow-box" data-i18n="network_o2b">Anaerobic digestion</div><span class="flow-arrow">→</span><div class="flow-box hl" data-i18n="network_o2c">Biogas / energy</div></div>
+  </div></div>
+  <div class="band"><div class="wrap">
+    <div class="section-head"><span class="eyebrow" data-i18n="network_market_eyebrow">Recyclable marketplace</span><h2 data-i18n="network_market_title">Supply meets demand, by category</h2></div>
+    <div class="market-grid">
+      <div class="market-card"><span class="ic">🧴</span><h3 data-i18n="network_m1">Plastic</h3><p data-i18n="network_m1d">→ Recyclers</p></div>
+      <div class="market-card"><span class="ic">📄</span><h3 data-i18n="network_m2">Paper</h3><p data-i18n="network_m2d">→ Paper-recycling businesses</p></div>
+      <div class="market-card"><span class="ic">🔩</span><h3 data-i18n="network_m3">Metal</h3><p data-i18n="network_m3d">→ Metal recovery</p></div>
+      <div class="market-card"><span class="ic">🔌</span><h3 data-i18n="network_m4">E-waste</h3><p data-i18n="network_m4d">→ Authorised e-waste processors</p></div>
+    </div>
+  </div></div>
+</section>
+
+<!-- REWARDS & COMMUNITY -->
+<section id="rewards">
+  <div class="page-head"><div class="wrap">
+    <span class="eyebrow mono" data-i18n="rewards_eyebrow">Rewards &amp; Community</span>
+    <h2 data-i18n="rewards_title">EcoPoints, real rewards, and friendly competition</h2>
+    <p data-i18n="rewards_desc">Every reward here is stocked by a brand partner — they get visibility, you get useful products, WasteLoop earns a placement fee.</p>
+  </div></div>
+  <div class="wrap" style="padding-top:36px;">
+    <div class="balance-bar"><div><div class="lbl" data-i18n="rewards_balance_label">Your balance</div><div class="big"><span id="rewardsPoints">0</span> EcoPoints</div></div><button class="btn btn-primary btn-sm" data-i18n="rewards_earn_more" onclick="goTab('pickup')">Earn more →</button></div>
+
+    <div class="section-head"><span class="eyebrow" data-i18n="rewards_marketplace_eyebrow">Reward marketplace</span><h2 data-i18n="rewards_marketplace_title">Redeem your points</h2></div>
+    <div class="reward-grid" id="rewardGrid"></div>
+
+    <div class="section-head"><span class="eyebrow" data-i18n="rewards_partners_eyebrow">Brand partners</span><h2 data-i18n="rewards_partners_title">Who stocks the reward store</h2></div>
+    <div class="partner-strip">
+      <div class="partner-chip">XYZ Stationery</div><div class="partner-chip">EarthPack</div><div class="partner-chip">FreshMart</div>
+      <div class="partner-chip">HomeEase</div><div class="partner-chip">SoundCore</div><div class="partner-chip">CircuitBox</div>
+    </div>
+    <div class="challenge-banner">
+      <div><h3 data-i18n="rewards_challenge_title">🥤 Plastic Recovery Challenge</h3><p data-i18n="rewards_challenge_desc">Sponsored by CircuitBox · Collect verified recyclable plastic this month</p></div>
+      <button class="btn btn-dark btn-sm" data-i18n="rewards_join" onclick="toast(t('rewards_challenge_toast'))">Join challenge</button>
+    </div>
+
+    <div class="section-head"><span class="eyebrow" data-i18n="rewards_tiers_eyebrow">Monthly reward system</span><h2 data-i18n="rewards_tiers_title">Your tier, based on verified EcoPoints</h2></div>
+    <div class="tier-grid" id="tierGrid"></div>
+
+    <div class="section-head"><span class="eyebrow" data-i18n="rewards_community_eyebrow">Community competitions</span><h2 data-i18n="rewards_community_title">Healthy participation, without the mental load</h2></div>
+    <div class="comp-grid">
+      <div class="comp-card"><h3 data-i18n="rewards_comp1_title">🏢 Apartment A vs Apartment B</h3>
+        <div class="comp-row"><span>Green Meadows (A)</span><span class="mono">4,120 pts</span></div><div class="bar-bg"><div class="bar-fill" style="width:82%"></div></div>
+        <div class="comp-row"><span>Palm Residency (B)</span><span class="mono">3,860 pts</span></div><div class="bar-bg"><div class="bar-fill b" style="width:77%"></div></div>
+      </div>
+      <div class="comp-card"><h3 data-i18n="rewards_comp2_title">🎓 College A vs College B</h3>
+        <div class="comp-row"><span>St. Xavier's (A)</span><span class="mono">6,340 pts</span></div><div class="bar-bg"><div class="bar-fill" style="width:88%"></div></div>
+        <div class="comp-row"><span>Loyola Institute (B)</span><span class="mono">5,910 pts</span></div><div class="bar-bg"><div class="bar-fill b" style="width:82%"></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WASTEWATCH -->
+<section id="watch">
+  <div class="page-head"><div class="wrap">
+    <span class="eyebrow mono" data-i18n="watch_eyebrow">WasteWatch</span>
+    <h2 data-i18n="watch_title">Report unsafe or illegal dumping — anonymously</h2>
+    <p data-i18n="watch_desc">Take a photo from a safe distance and submit. Your identity is never shared with the receiving authority. Never touch, move, or investigate suspicious material yourself.</p>
+  </div></div>
+  <div class="wrap watch-grid">
+    <div>
+      <div class="field-group"><label data-i18n="watch_photo_label">Photo (optional)</label><div class="file-btn" data-i18n="watch_photo_btn">📷 Tap to attach a photo</div><p class="hint" data-i18n="watch_loc_note">Location is attached automatically from your device.</p></div>
+      <div class="field-group"><label for="watchDesc" data-i18n="watch_desc_label">What did you notice?</label><textarea id="watchDesc" data-i18n-placeholder="watch_desc_placeholder" placeholder="e.g. Drums of unknown liquid dumped behind the market"></textarea></div>
+      <button class="btn btn-dark" style="width:100%; justify-content:center;" data-i18n="watch_submit" onclick="submitReport()">Submit anonymous report</button>
+    </div>
+    <div class="result-panel idle" id="watchPanel" data-i18n="watch_idle">Your report status will appear here.</div>
+  </div>
+</section>
+
+<!-- DASHBOARD -->
+<section id="dash">
+  <div class="page-head"><div class="wrap"><span class="eyebrow mono" data-i18n="dash_eyebrow">Dashboard</span><h2 data-i18n="dash_title">Your loop, at a glance</h2><p data-i18n="dash_desc">Track your EcoPoints, activity, and how your community compares.</p></div></div>
+  <div class="wrap">
+    <div class="dash-grid">
+      <div class="stat-card"><div class="lbl" data-i18n="dash_points_label">EcoPoints balance</div><div class="val" id="dashPoints">0</div><span class="level-chip" id="dashLevel">Eco Starter</span></div>
+      <div class="stat-card"><div class="lbl" data-i18n="dash_pickups_label">Pickups requested</div><div class="val" id="dashPickups">0</div></div>
+      <div class="stat-card"><div class="lbl" data-i18n="dash_reports_label">WasteWatch reports</div><div class="val" id="dashReports">0</div></div>
+    </div>
+    <div class="dash-two">
+      <div class="panel"><h3 data-i18n="dash_activity_title">Recent activity</h3><div id="histList"><div class="hist-empty" data-i18n="dash_empty_hist">No activity yet — request a pickup to get started.</div></div></div>
+      <div class="panel"><h3 data-i18n="dash_leaderboard_title">Apartment leaderboard</h3>
+        <div class="lb-row"><span><span class="lb-rank">1</span>Green Meadows Block C</span><span class="mono">4,120 pts</span></div>
+        <div class="lb-row"><span><span class="lb-rank">2</span>Palm Residency</span><span class="mono">3,860 pts</span></div>
+        <div class="lb-row"><span><span class="lb-rank">3</span>Lakeview Apartments</span><span class="mono">3,510 pts</span></div>
+        <div class="lb-row"><span><span class="lb-rank">4</span>Sunrise Colony</span><span class="mono">2,990 pts</span></div>
+        <div class="lb-row"><span><span class="lb-rank lb-you" data-i18n="dash_you">You</span><span data-i18n="dash_you_household">Your household</span></span><span class="mono lb-you" id="lbYou">0 pts</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BUSINESS MODEL -->
+<section id="business">
+  <div class="page-head"><div class="wrap"><span class="eyebrow mono" data-i18n="business_eyebrow">Business Model</span><h2 data-i18n="business_title">Built to be a business, not just an app</h2><p data-i18n="business_desc">Five revenue streams, and rewards that function as the growth engine rather than a cost centre.</p></div></div>
+  <div class="wrap" style="padding-top:40px;">
+    <div class="section-head"><span class="eyebrow" data-i18n="business_rev_eyebrow">Revenue streams</span><h2 data-i18n="business_rev_title">How WasteLoop earns</h2></div>
+    <div class="rev-grid">
+      <div class="rev-card"><span class="ic">♻️</span><h3 data-i18n="business_rev1_t">Transaction commissions</h3><p data-i18n="business_rev1_d">A fee each time waste is matched to a processor.</p></div>
+      <div class="rev-card"><span class="ic">🏢</span><h3 data-i18n="business_rev2_t">B2B subscriptions</h3><p data-i18n="business_rev2_d">Apartments, colleges, hotels, and companies pay for the software.</p></div>
+      <div class="rev-card"><span class="ic">📢</span><h3 data-i18n="business_rev3_t">Brand promotions</h3><p data-i18n="business_rev3_d">Sponsored rewards, challenges, and store placement.</p></div>
+      <div class="rev-card"><span class="ic">📊</span><h3 data-i18n="business_rev4_t">Analytics</h3><p data-i18n="business_rev4_d">Reporting and insights for large organisations.</p></div>
+      <div class="rev-card"><span class="ic">🚛</span><h3 data-i18n="business_rev5_t">Collection partnerships</h3><p data-i18n="business_rev5_d">Revenue share with collection providers.</p></div>
+    </div>
+
+    <div class="section-head"><span class="eyebrow" data-i18n="business_fly_eyebrow">The business flywheel</span><h2 data-i18n="business_fly_title">Rewards aren't an expense — they're the engine</h2></div>
+    <div class="flywheel" id="flywheel"></div>
+    <span class="fw-loop-note" data-i18n="business_loop_note">↻ Every full turn feeds the next — more users leads back to more users.</span>
+
+    <p class="pullquote" data-i18n="business_pullquote">"WasteLoop is an AI-powered circular-economy platform that makes waste disposal effortless for people, turns waste into value for businesses and farmers, and rewards communities for participating."</p>
+  </div>
+  <div style="height:70px;"></div>
+</section>
+
+<div class="toast" id="toast"></div>
+<div class="celebrate-overlay" id="celebrateOverlay"></div><script src="js/i18n.js"></script>
+<script src="js/voice.js"></script>
+<script src="js/api.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
